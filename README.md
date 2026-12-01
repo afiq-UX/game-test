@@ -1,5 +1,20 @@
 # MELP — Turn Off The Lights!
 
+<!-- summary:start -->
+## Project Summary
+
+- **Purpose / client:** Short 3D browser game for MELP (the energy literacy programme behind melp.my): switch off 20 appliances in a kampung house before a 5-minute timer runs out.
+- **Stack:** Three.js 0.184.0, TypeScript 6.0.3 (strict), Vite 8.1.0, nipplejs 1.0.4. Plain static front end, no backend.
+- **Local dev:** `npm install`, `npm run dev` (Vite on port 5173).
+- **Structure:** `src/Game.ts` orchestrator; `src/core` (input, player, camera, collision), `src/world` (`ROOMS` data + builders), `src/gameplay` (`APPLIANCE_DEFS`, interaction, puzzles), `src/ui` (DOM HUD, menu, touch controls), `src/gameConfig.ts` (timer, penalty, star thresholds).
+- **Deploy / hosting:** none configured. `npm run build` outputs a static `dist/` with relative paths (`base: './'`), so it can be dropped on any static host.
+- **Status:** dormant, last commit 2026-06-24. Remote: `afiq-UX/game-test` (collaborator's account, not `Pocketeers`).
+- **TODOs / risks:**
+  - Uncommitted edits in `ApplianceManager.ts`, `InteractionSystem.ts`, `RoomDefinitions.ts`.
+  - `CLAUDE.md` is partly out of date: tuning constants moved to `src/gameConfig.ts`, the HUD now uses `APPLIANCE_COUNT`, and a `typecheck` script exists.
+  - No tests; `game-test-2` ("Rumah Off") is a separate, more advanced take on the same idea.
+<!-- summary:end -->
+
 MELP is a short (about 5-minute) 3D game built with Three.js. You play a character
 exploring a Malaysian-style kampung house rendered on stilts. The whole house is lit
 up: **20 appliances are running**, each glowing and humming. Your job is to find every
